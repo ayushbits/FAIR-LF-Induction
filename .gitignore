@@ -1,0 +1,6 @@
+results/
+old_results/
+reef/data/
+reef/LFs/
+__pycache__/
+reef/__pycache__/
