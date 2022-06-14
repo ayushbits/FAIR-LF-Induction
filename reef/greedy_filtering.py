@@ -106,11 +106,11 @@ def greedy(train_metric, val_metric, val_ground, max_lfs = 28, w=0.5):
         print('len(previous_set) ', len(previous_set))
         print(findworth(accuracy,previous_set,w)[2], ' findworth(accuracy,previous_set,w)[2]')
         while findworth(accuracy,previous_set,w)[2] < 1.0 and len(previous_set) < max_lfs:
-            print("The coverage on labeled set is", findworth(accuracy,previous_set,w)[2])
+            # print("The coverage on labeled set is", findworth(accuracy,previous_set,w)[2])
             previous_set.append(next_best(c,w))
             c.append(next_best(c,w))
             c.sort()
-            print("The average accuracy till now",findworth(accuracy,previous_set,w)[3],"\nBest set till now",previous_set)
+            # print("The average accuracy till now",findworth(accuracy,previous_set,w)[3],"\nBest set till now",previous_set)
         print("======================================================================================")
         print(" The final best is", previous_set)
         print(" The final average accuracy is",findworth(accuracy,previous_set,w)[3])

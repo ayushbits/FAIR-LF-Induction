@@ -42,12 +42,13 @@ class classifierWeights():
     def linear_applier(self, texts, labels, featurize_X, vectorizer, valid_texts=None, valid_labs=None):
         self.featurizer, cv = self.build_ngram_featurizer(texts)
         model = LogisticRegression(
-            penalty=self.reg_type, C=self.reg_strength, fit_intercept=False, solver='liblinear')
+            penalty=self.reg_type, C=self.reg_strength, fit_intercept=False, solver='liblinear', class_weight=None, random_state=25)
         X = self.featurizer(texts)
         # X = featurize_X
         model.fit(X, labels)
-
+        # print('labels are ', labels)
         n_classes = model.coef_.shape[0]
+        print(' n_classes ', n_classes)
 
         name_rulefn_score = []
 
@@ -56,16 +57,16 @@ class classifierWeights():
                 if weight == 0: 
                     continue
                 if weight > 0:
-                    name_rulefn_score.append( (idx, 1, weight) )
+                    name_rulefn_score.append( (idx, ClassLabels.HAM.value, weight) )
                 else:
-                    name_rulefn_score.append( (idx, 0, weight) )
+                    name_rulefn_score.append( (idx, ClassLabels.SPAM.value, weight) )
 
         else:
             for class_id in range(n_classes):
                 for idx, weight in enumerate(model.coef_[class_id]):
                     if weight <= 0:
                         continue
-
+                    # print(idx, class_id, weight)
                     name_rulefn_score.append( (idx, class_id, weight) )
         # print(name_rulefn_score)
         name_rulefn_score = sorted(name_rulefn_score, key=lambda x: abs(x[-1]), reverse=True)
@@ -91,10 +92,8 @@ class classifierWeights():
 
 
     def build_ngram_featurizer(self, texts):
-        
-        
 
-        cv = CountVectorizer( tokenizer=self.tokenizer,  ngram_range=(1,2), stop_words=['a', 'the', ',','.','!'], min_df=1)
+        cv = CountVectorizer( tokenizer=self.tokenizer,  ngram_range=(1,2), stop_words='english', min_df=1) # ['a', 'the', ',','.','!']
         cv.fit(texts)
 
         def featurize(texts):
@@ -117,6 +116,7 @@ class classifierWeights():
         LFS = []
         # featurize, cv = self.build_ngram_featurizer(texts)
         # X = self.featurizer(texts)
+
         for cand in self.rule_strs.keys():
             label = ClassLabels(self.rule_strs[cand]) ### same for all
             pattern = cand
@@ -131,7 +131,7 @@ class classifierWeights():
                     result = re.findall(kwargs["pattern"], x)
                     # print('result is ', result)
                 except:
-                    print(kwargs["pattern"], x)
+                    print('except ', kwargs["pattern"], x)
                 if result:
                     return kwargs["output"]
                 else:
@@ -146,8 +146,14 @@ class classifierWeights():
 
 
 class ClassLabels(enum.Enum):
-    ACTION = 1
-    ROMANCE = 0
+    zero = 0
+    one = 1
+    two = 2
+    three = 3
+    four = 4
+
+    # SPAM = 0
+    # HAM = 1
 
 if __name__ == '__main__':
     
@@ -169,7 +175,8 @@ if __name__ == '__main__':
     save_dir = args.data_dir #sys.argv[5]
     max_lfs = int(args.max_final_lfs)
     filter_check = int(args.filter)
-
+    if not filter_check:
+        num_rules = max_lfs
 
     print('dataset is ', dataset)
     loader_file = "data." + dataset+"_loader"
@@ -203,7 +210,7 @@ if __name__ == '__main__':
     Y_L = np.zeros((train_feats.shape[0]))
     # print(Y_L.shape)
     imdb_noisy_labels = PreLabels(name="imdb", data=train_text, data_feats = train_feats, 
-                                gold_labels=Y_L, rules=rules, labels_enum=ClassLabels, num_classes=2)
+                                gold_labels=Y_L, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     train_L, train_S = imdb_noisy_labels.get_labels()
     train_L[train_L==0] = 100
@@ -212,32 +219,69 @@ if __name__ == '__main__':
     train_S[train_S==None] = 0
     train_L[train_L==100] = -1
     train_S[train_S==100] = -1
-    
+    print('val_text ', len(val_text))
+    print('val_feats ', val_feats.shape)
+    # print('val_ground ', (val_ground))
+    # print(train_ground)
     imdb_noisy_labels = PreLabels(name="imdb", data=val_text, data_feats = val_feats, 
-                                gold_labels=val_ground, rules=rules, labels_enum=ClassLabels, num_classes=2)
+                                gold_labels=val_ground, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     val_L, val_S = imdb_noisy_labels.get_labels()
-    print(val_L.shape)
     val_L[val_L==0] = 100
     val_S[val_S==0] = 100
     val_L[val_L==None] = 0
     val_S[val_S==None] = 0
     val_L[val_L==100] = -1
     val_S[val_S==100] = -1
+    
     print(val_L.shape , 'val_L.shape')
 
     imdb_noisy_labels = PreLabels(name="imdb", data=test_text, data_feats = test_feats, 
-                                gold_labels=test_ground, rules=rules, labels_enum=ClassLabels, num_classes=2)
+                                gold_labels=test_ground, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     test_L, test_S = imdb_noisy_labels.get_labels()
-    
+    test_L[test_L==0] = 100
+    test_S[test_S==0] = 100
+    test_L[test_L==None] = 0
+    test_S[test_S==None] = 0
+    test_L[test_L==100] = -1
+    test_S[test_S==100] = -1
+
+    def change_0_to_minus():
+        train_L[train_L==0] = 100
+        train_S[train_S==0] = 100
+        train_L[train_L==-1] = 0
+        train_S[train_S==-1] = 0
+        train_L[train_L==100] = -1
+        train_S[train_S==100] = -1
+
+        val_L[val_L==0] = 100
+        val_S[val_S==0] = 100
+        val_L[val_L==-1] = 0
+        val_S[val_S==-1] = 0
+        val_L[val_L==100] = -1
+        val_S[val_S==100] = -1
         
 
+        test_L[test_L==0] = 100
+        test_S[test_S==0] = 100
+        test_L[test_L==None] = 0
+        test_S[test_S==None] = 0
+        test_L[test_L==100] = -1
+        test_S[test_S==100] = -1
+    if not filter_check:
+        change_0_to_minus() 
+
     if filter_check:
+        val_ground[val_ground==0]=-1
         final_set = greedy(train_L, val_L, val_ground, max_lfs = max_lfs)
-        print(final_set)
+        print('final set is', final_set)
         lx = list(final_set.values())
         print('lx is ', lx)
+        change_0_to_minus()
+        val_ground[val_ground==-1]=0
+
+
         file_name = 'normal_k.npy'
         np.save(os.path.join(pickle_save, file_name), lx)
 
@@ -246,29 +290,8 @@ if __name__ == '__main__':
             for i,j in final_set.items():
                 f.write(str(str_lbls[int(i)]) +',' + str(j) +'\n')
 
-        def change_0_to_minus():
-            train_L[train_L==0] = 100
-            train_S[train_S==0] = 100
-            train_L[train_L==-1] = 0
-            train_S[train_S==-1] = 0
-            train_L[train_L==100] = -1
-            train_S[train_S==100] = -1
-
-            val_L[val_L==0] = 100
-            val_S[val_S==0] = 100
-            val_L[val_L==-1] = 0
-            val_S[val_S==-1] = 0
-            val_L[val_L==100] = -1
-            val_S[val_S==100] = -1
-
-            test_L[test_L==0] = 100
-            test_S[test_S==0] = 100
-            test_L[test_L==None] = 0
-            test_S[test_S==None] = 0
-            test_L[test_L==100] = -1
-            test_S[test_S==100] = -1
-
-        change_0_to_minus()
+    
+        
         final_idx = list(final_set.keys())
         train_L, train_S = train_L[:,final_idx], train_S[:,final_idx]
         val_L, val_S = val_L[:,final_idx], val_S[:,final_idx]

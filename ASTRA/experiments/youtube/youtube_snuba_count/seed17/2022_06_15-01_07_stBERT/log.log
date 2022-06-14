@@ -1,0 +1,1498 @@
+2022-06-15 01:07:56,773 INFO 
+
+		 *** NEW EXPERIMENT ***
+args=Namespace(adam_epsilon=1e-08, convert_abstain_to_random=False, datapath='../../reef/LFs/youtube/youtube_snuba_count', dataset='youtube', debug=False, device=device(type='cuda'), downsample=1.0, eval_batch_size=16, experiment_folder='../experiments/youtube', finetuning_rate=1e-05, fp16=False, hard_student_rule=True, learning_rate=0.0001, logdir='../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT', logging_steps=500, loss_weights=False, lower_case=False, max_grad_norm=1.0, max_rule_seq_length=10, max_seq_length=64, max_size=1000, metric='f1', n_gpu=1, no_cuda=False, num_epochs=70, num_iter=25, num_labels=2, num_supervised_trials=5, num_unsup_epochs=25, oversample=3, overwrite=False, sample_size=16384, seed=17, soft_labels=False, student_name='bert', teacher_name='ran', tokenizer_method='clean', train_batch_size=16, unsup_batch_size=128, warmup_steps=0, weak_sources=None, weight_decay=0.0)
+2022-06-15 01:07:56,774 INFO building student: bert
+2022-06-15 01:07:56,774 INFO building teacher
+2022-06-15 01:07:56,774 INFO No weak sources specified for Teacher. Using default: ['youtuberules']
+2022-06-15 01:07:56,774 INFO loading data
+2022-06-15 01:07:56,775 INFO Pre-processing train data for student...
+2022-06-15 01:07:56,779 INFO train DATASET: 54 examples
+2022-06-15 01:07:56,782 INFO train LABELS:
+ham     28
+spam    26
+Name: label, dtype: int64
+2022-06-15 01:07:56,783 INFO Oversampling train data 3 times
+2022-06-15 01:07:56,785 INFO train DATASET: 162 examples
+2022-06-15 01:07:56,786 INFO train LABELS:
+ham     84
+spam    78
+Name: label, dtype: int64
+2022-06-15 01:07:56,787 INFO Pre-processing dev data for student...
+2022-06-15 01:07:56,789 INFO dev DATASET: 55 examples
+2022-06-15 01:07:56,791 INFO dev LABELS:
+spam    31
+ham     24
+Name: label, dtype: int64
+2022-06-15 01:07:56,793 INFO Pre-processing test data for student...
+2022-06-15 01:07:56,796 INFO test DATASET: 500 examples
+2022-06-15 01:07:56,797 INFO test LABELS:
+spam    273
+ham     227
+Name: label, dtype: int64
+2022-06-15 01:07:56,803 INFO Pre-processing unlabeled data for student...
+2022-06-15 01:07:56,805 INFO unlabeled DATASET: 977 examples
+2022-06-15 01:07:56,807 INFO unlabeled LABELS:
+spam    501
+ham     476
+Name: label, dtype: int64
+2022-06-15 01:07:56,807 INFO creating pseudo-dataset
+2022-06-15 01:07:56,807 INFO copying data from unlabeled dataset
+2022-06-15 01:07:56,920 INFO done
+2022-06-15 01:07:56,920 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:07:56,920 INFO Downsampling 977 data
+2022-06-15 01:07:56,921 INFO copying data from train dataset
+2022-06-15 01:07:56,928 INFO done
+2022-06-15 01:07:56,928 INFO Balancing Pseudo Dataset to keep 168 items...
+2022-06-15 01:07:56,932 INFO PSEUDO-DATASET:
+168 examples
+PSEUDO-LABELS:
+ham     84
+spam    84
+Name: label, dtype: int64
+2022-06-15 01:07:56,932 INFO Class labels: 2
+2022-06-15 01:07:56,933 INFO X Train Shape (168, 99) (168,)
+2022-06-15 01:07:56,933 INFO X Dev Shape (55, 99) (55,)
+2022-06-15 01:08:52,535 INFO Saving supervised_student to ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/supervised_student
+2022-06-15 01:08:52,535 INFO Saving model at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/supervised_student/final_model.h5
+2022-06-15 01:08:52,542 INFO 
+
+	*** Evaluating on dev data ***
+2022-06-15 01:08:52,542 INFO Predicting labels for 55 texts
+2022-06-15 01:08:53,695 INFO Evaluating student dev on 55 examples
+2022-06-15 01:08:53,709 INFO student dev performance: 82.50
+2022-06-15 01:08:53,709 INFO student dev confusion matrix:
+[[16  8]
+ [ 1 30]]
+2022-06-15 01:08:53,710 INFO student dev report:
+              precision    recall  f1-score   support
+
+           0       0.94      0.67      0.78        24
+           1       0.79      0.97      0.87        31
+
+    accuracy                           0.84        55
+   macro avg       0.87      0.82      0.83        55
+weighted avg       0.86      0.84      0.83        55
+
+2022-06-15 01:08:53,710 INFO 
+
+	*** Evaluating on test data ***
+2022-06-15 01:08:53,716 INFO Predicting labels for 500 texts
+2022-06-15 01:08:54,156 INFO Evaluating student test on 500 examples
+2022-06-15 01:08:54,167 INFO student test performance: 80.54
+2022-06-15 01:08:54,167 INFO student test confusion matrix:
+[[151  76]
+ [ 17 256]]
+2022-06-15 01:08:54,167 INFO student test report:
+              precision    recall  f1-score   support
+
+           0       0.90      0.67      0.76       227
+           1       0.77      0.94      0.85       273
+
+    accuracy                           0.81       500
+   macro avg       0.83      0.80      0.81       500
+weighted avg       0.83      0.81      0.81       500
+
+2022-06-15 01:08:54,167 INFO initializing teacher on unlabeled data with majority voting
+2022-06-15 01:08:54,167 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:08:54,169 INFO There are 7/7 active rules
+2022-06-15 01:08:54,169 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:08:54,204 INFO evaluating majority voting
+2022-06-15 01:08:54,204 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:08:54,204 INFO There are 7/7 active rules
+2022-06-15 01:08:54,204 INFO Coverage: 57.4% (93/162)
+2022-06-15 01:08:54,211 INFO Evaluating teacher train on 162 examples
+2022-06-15 01:08:54,211 INFO Ignoring 42.5926% (69/162) predictions
+2022-06-15 01:08:54,219 INFO teacher train performance: 57.41
+2022-06-15 01:08:54,220 INFO teacher train confusion matrix:
+[[15  0]
+ [ 0 78]]
+2022-06-15 01:08:54,220 INFO teacher train report:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00        15
+           1       1.00      1.00      1.00        78
+
+    accuracy                           1.00        93
+   macro avg       1.00      1.00      1.00        93
+weighted avg       1.00      1.00      1.00        93
+
+2022-06-15 01:08:54,220 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:08:54,220 INFO There are 7/7 active rules
+2022-06-15 01:08:54,220 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:08:54,222 INFO Evaluating teacher dev on 55 examples
+2022-06-15 01:08:54,222 INFO Ignoring 47.2727% (26/55) predictions
+2022-06-15 01:08:54,228 INFO teacher dev performance: 52.73
+2022-06-15 01:08:54,229 INFO teacher dev confusion matrix:
+[[ 4  0]
+ [ 0 25]]
+2022-06-15 01:08:54,229 INFO teacher dev report:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00         4
+           1       1.00      1.00      1.00        25
+
+    accuracy                           1.00        29
+   macro avg       1.00      1.00      1.00        29
+weighted avg       1.00      1.00      1.00        29
+
+2022-06-15 01:08:54,229 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:08:54,230 INFO There are 7/7 active rules
+2022-06-15 01:08:54,230 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:08:54,247 INFO Evaluating teacher test on 500 examples
+2022-06-15 01:08:54,247 INFO Ignoring 44.2000% (221/500) predictions
+2022-06-15 01:08:54,255 INFO teacher test performance: 53.82
+2022-06-15 01:08:54,255 INFO teacher test confusion matrix:
+[[ 49   5]
+ [  1 224]]
+2022-06-15 01:08:54,255 INFO teacher test report:
+              precision    recall  f1-score   support
+
+           0       0.98      0.91      0.94        54
+           1       0.98      1.00      0.99       225
+
+    accuracy                           0.98       279
+   macro avg       0.98      0.95      0.96       279
+weighted avg       0.98      0.98      0.98       279
+
+2022-06-15 01:08:54,255 INFO 
+
+	 *** Starting loop 0 ***
+2022-06-15 01:08:54,255 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:08:54,255 INFO Downsampling 977 data
+2022-06-15 01:08:54,256 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:08:54,256 INFO Getting rule predictions
+2022-06-15 01:08:54,256 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:08:54,257 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:08:54,257 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:08:54,258 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:08:54,260 INFO Predicting labels for 162 texts
+2022-06-15 01:08:55,415 INFO Predicting labels for 55 texts
+2022-06-15 01:08:56,589 INFO Predicting labels for 977 texts
+2022-06-15 01:08:57,761 INFO Training Rule Attention Network
+2022-06-15 01:08:57,768 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:08:57,769 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:08:57,783 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:08:57,889 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:09:05,806 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:09:05,829 INFO Predicting labels for 977 texts
+2022-06-15 01:09:07,007 INFO There are 7/7 active rules
+2022-06-15 01:09:07,008 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:09:07,027 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:09:07,175 INFO DONE, Getting attention scores...
+2022-06-15 01:09:07,286 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:09:07,288 INFO Predicting labels for 55 texts
+2022-06-15 01:09:07,432 INFO There are 7/7 active rules
+2022-06-15 01:09:07,432 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:09:07,434 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:09:07,475 INFO DONE, Getting attention scores...
+2022-06-15 01:09:07,559 INFO Evaluating teacher dev iter0 on 55 examples
+2022-06-15 01:09:07,565 INFO teacher dev iter0 performance: 84.59
+2022-06-15 01:09:07,566 INFO teacher dev iter0 confusion matrix:
+[[17  7]
+ [ 1 30]]
+2022-06-15 01:09:07,566 INFO teacher dev iter0 report:
+              precision    recall  f1-score   support
+
+           0       0.94      0.71      0.81        24
+           1       0.81      0.97      0.88        31
+
+    accuracy                           0.85        55
+   macro avg       0.88      0.84      0.85        55
+weighted avg       0.87      0.85      0.85        55
+
+2022-06-15 01:09:07,566 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:09:07,572 INFO Predicting labels for 500 texts
+2022-06-15 01:09:08,747 INFO There are 7/7 active rules
+2022-06-15 01:09:08,748 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:09:08,757 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:09:08,798 INFO DONE, Getting attention scores...
+2022-06-15 01:09:08,886 INFO Evaluating teacher test iter0 on 500 examples
+2022-06-15 01:09:08,897 INFO teacher test iter0 performance: 81.67
+2022-06-15 01:09:08,898 INFO teacher test iter0 confusion matrix:
+[[156  71]
+ [ 17 256]]
+2022-06-15 01:09:08,898 INFO teacher test iter0 report:
+              precision    recall  f1-score   support
+
+           0       0.90      0.69      0.78       227
+           1       0.78      0.94      0.85       273
+
+    accuracy                           0.82       500
+   macro avg       0.84      0.81      0.82       500
+weighted avg       0.84      0.82      0.82       500
+
+2022-06-15 01:09:08,898 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:09:08,903 INFO Balancing Pseudo Dataset to keep 1244 items...
+2022-06-15 01:09:08,911 INFO PSEUDO-DATASET:
+1244 examples
+PSEUDO-LABELS:
+ham     622
+spam    622
+Name: label, dtype: int64
+2022-06-15 01:09:08,911 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:09:18,313 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:09:25,075 INFO Predicting labels for 55 texts
+2022-06-15 01:09:26,442 INFO Evaluating student dev iter0 on 55 examples
+2022-06-15 01:09:26,450 INFO student dev iter0 performance: 86.84
+2022-06-15 01:09:26,450 INFO student dev iter0 confusion matrix:
+[[19  5]
+ [ 2 29]]
+2022-06-15 01:09:26,451 INFO student dev iter0 report:
+              precision    recall  f1-score   support
+
+           0       0.90      0.79      0.84        24
+           1       0.85      0.94      0.89        31
+
+    accuracy                           0.87        55
+   macro avg       0.88      0.86      0.87        55
+weighted avg       0.88      0.87      0.87        55
+
+2022-06-15 01:09:26,456 INFO Predicting labels for 500 texts
+2022-06-15 01:09:27,636 INFO Evaluating student test iter0 on 500 examples
+2022-06-15 01:09:27,651 INFO student test iter0 performance: 85.52
+2022-06-15 01:09:27,651 INFO student test iter0 confusion matrix:
+[[180  47]
+ [ 24 249]]
+2022-06-15 01:09:27,651 INFO student test iter0 report:
+              precision    recall  f1-score   support
+
+           0       0.88      0.79      0.84       227
+           1       0.84      0.91      0.88       273
+
+    accuracy                           0.86       500
+   macro avg       0.86      0.85      0.86       500
+weighted avg       0.86      0.86      0.86       500
+
+2022-06-15 01:09:27,651 INFO Student Dev performance on iter 0: 86.83760683760684
+2022-06-15 01:09:27,651 INFO Student Test performance on iter 0: 85.52432525006218
+2022-06-15 01:09:27,651 INFO Improved dev performance from 82.50 to 86.84
+2022-06-15 01:09:27,651 INFO Saving student_best to ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best
+2022-06-15 01:09:27,652 INFO Saving model at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best/final_model.h5
+2022-06-15 01:09:27,661 INFO Saving teacher at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best
+2022-06-15 01:09:27,661 INFO Saving rule attention network at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best/rule_attention_network.h5
+2022-06-15 01:09:27,670 INFO 
+
+	 *** Starting loop 1 ***
+2022-06-15 01:09:27,670 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:09:27,670 INFO Downsampling 977 data
+2022-06-15 01:09:27,671 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:09:27,671 INFO Getting rule predictions
+2022-06-15 01:09:27,671 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:09:27,672 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:09:27,672 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:09:27,673 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:09:27,674 INFO Predicting labels for 162 texts
+2022-06-15 01:09:28,835 INFO Predicting labels for 55 texts
+2022-06-15 01:09:30,005 INFO Predicting labels for 977 texts
+2022-06-15 01:09:31,189 INFO Training Rule Attention Network
+2022-06-15 01:09:31,192 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:09:31,192 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:09:31,208 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:09:31,208 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:09:38,984 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:09:38,999 INFO Predicting labels for 977 texts
+2022-06-15 01:09:40,166 INFO There are 7/7 active rules
+2022-06-15 01:09:40,166 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:09:40,184 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:09:40,325 INFO DONE, Getting attention scores...
+2022-06-15 01:09:40,425 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:09:40,427 INFO Predicting labels for 55 texts
+2022-06-15 01:09:40,590 INFO There are 7/7 active rules
+2022-06-15 01:09:40,590 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:09:40,594 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:09:40,631 INFO DONE, Getting attention scores...
+2022-06-15 01:09:40,707 INFO Evaluating teacher dev iter1 on 55 examples
+2022-06-15 01:09:40,715 INFO teacher dev iter1 performance: 86.84
+2022-06-15 01:09:40,715 INFO teacher dev iter1 confusion matrix:
+[[19  5]
+ [ 2 29]]
+2022-06-15 01:09:40,715 INFO teacher dev iter1 report:
+              precision    recall  f1-score   support
+
+           0       0.90      0.79      0.84        24
+           1       0.85      0.94      0.89        31
+
+    accuracy                           0.87        55
+   macro avg       0.88      0.86      0.87        55
+weighted avg       0.88      0.87      0.87        55
+
+2022-06-15 01:09:40,716 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:09:40,721 INFO Predicting labels for 500 texts
+2022-06-15 01:09:41,882 INFO There are 7/7 active rules
+2022-06-15 01:09:41,882 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:09:41,889 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:09:41,927 INFO DONE, Getting attention scores...
+2022-06-15 01:09:42,003 INFO Evaluating teacher test iter1 on 500 examples
+2022-06-15 01:09:42,013 INFO teacher test iter1 performance: 85.93
+2022-06-15 01:09:42,014 INFO teacher test iter1 confusion matrix:
+[[181  46]
+ [ 23 250]]
+2022-06-15 01:09:42,014 INFO teacher test iter1 report:
+              precision    recall  f1-score   support
+
+           0       0.89      0.80      0.84       227
+           1       0.84      0.92      0.88       273
+
+    accuracy                           0.86       500
+   macro avg       0.87      0.86      0.86       500
+weighted avg       0.86      0.86      0.86       500
+
+2022-06-15 01:09:42,015 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:09:42,019 INFO Balancing Pseudo Dataset to keep 1120 items...
+2022-06-15 01:09:42,027 INFO PSEUDO-DATASET:
+1120 examples
+PSEUDO-LABELS:
+ham     560
+spam    560
+Name: label, dtype: int64
+2022-06-15 01:09:42,028 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:09:50,091 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:09:55,791 INFO Predicting labels for 55 texts
+2022-06-15 01:09:55,948 INFO Evaluating student dev iter1 on 55 examples
+2022-06-15 01:09:55,955 INFO student dev iter1 performance: 90.71
+2022-06-15 01:09:55,956 INFO student dev iter1 confusion matrix:
+[[21  3]
+ [ 2 29]]
+2022-06-15 01:09:55,956 INFO student dev iter1 report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.88      0.89        24
+           1       0.91      0.94      0.92        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.91      0.91        55
+weighted avg       0.91      0.91      0.91        55
+
+2022-06-15 01:09:55,961 INFO Predicting labels for 500 texts
+2022-06-15 01:09:57,304 INFO Evaluating student test iter1 on 500 examples
+2022-06-15 01:09:57,319 INFO student test iter1 performance: 90.16
+2022-06-15 01:09:57,320 INFO student test iter1 confusion matrix:
+[[209  18]
+ [ 31 242]]
+2022-06-15 01:09:57,320 INFO student test iter1 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.92      0.90       227
+           1       0.93      0.89      0.91       273
+
+    accuracy                           0.90       500
+   macro avg       0.90      0.90      0.90       500
+weighted avg       0.90      0.90      0.90       500
+
+2022-06-15 01:09:57,320 INFO Student Dev performance on iter 1: 90.71259709557582
+2022-06-15 01:09:57,320 INFO Student Test performance on iter 1: 90.15712443403466
+2022-06-15 01:09:57,320 INFO Improved dev performance from 86.84 to 90.71
+2022-06-15 01:09:57,320 INFO Saving student_best to ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best
+2022-06-15 01:09:57,320 INFO Saving model at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best/final_model.h5
+2022-06-15 01:09:57,333 INFO Saving teacher at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best
+2022-06-15 01:09:57,333 INFO Saving rule attention network at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best/rule_attention_network.h5
+2022-06-15 01:09:57,341 INFO 
+
+	 *** Starting loop 2 ***
+2022-06-15 01:09:57,341 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:09:57,341 INFO Downsampling 977 data
+2022-06-15 01:09:57,343 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:09:57,343 INFO Getting rule predictions
+2022-06-15 01:09:57,343 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:09:57,343 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:09:57,344 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:09:57,345 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:09:57,346 INFO Predicting labels for 162 texts
+2022-06-15 01:09:58,499 INFO Predicting labels for 55 texts
+2022-06-15 01:09:58,654 INFO Predicting labels for 977 texts
+2022-06-15 01:09:58,814 INFO Training Rule Attention Network
+2022-06-15 01:09:58,818 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:09:58,819 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:09:58,831 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:09:58,831 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:10:06,318 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:10:06,343 INFO Predicting labels for 977 texts
+2022-06-15 01:10:07,510 INFO There are 7/7 active rules
+2022-06-15 01:10:07,510 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:10:07,531 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:10:07,647 INFO DONE, Getting attention scores...
+2022-06-15 01:10:07,726 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:10:07,727 INFO Predicting labels for 55 texts
+2022-06-15 01:10:08,876 INFO There are 7/7 active rules
+2022-06-15 01:10:08,877 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:10:08,879 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:10:08,919 INFO DONE, Getting attention scores...
+2022-06-15 01:10:08,994 INFO Evaluating teacher dev iter2 on 55 examples
+2022-06-15 01:10:09,000 INFO teacher dev iter2 performance: 90.71
+2022-06-15 01:10:09,000 INFO teacher dev iter2 confusion matrix:
+[[21  3]
+ [ 2 29]]
+2022-06-15 01:10:09,001 INFO teacher dev iter2 report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.88      0.89        24
+           1       0.91      0.94      0.92        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.91      0.91        55
+weighted avg       0.91      0.91      0.91        55
+
+2022-06-15 01:10:09,001 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:10:09,006 INFO Predicting labels for 500 texts
+2022-06-15 01:10:09,153 INFO There are 7/7 active rules
+2022-06-15 01:10:09,154 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:10:09,160 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:10:09,196 INFO DONE, Getting attention scores...
+2022-06-15 01:10:09,270 INFO Evaluating teacher test iter2 on 500 examples
+2022-06-15 01:10:09,280 INFO teacher test iter2 performance: 90.36
+2022-06-15 01:10:09,280 INFO teacher test iter2 confusion matrix:
+[[209  18]
+ [ 30 243]]
+2022-06-15 01:10:09,280 INFO teacher test iter2 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.92      0.90       227
+           1       0.93      0.89      0.91       273
+
+    accuracy                           0.90       500
+   macro avg       0.90      0.91      0.90       500
+weighted avg       0.91      0.90      0.90       500
+
+2022-06-15 01:10:09,281 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:10:09,284 INFO Balancing Pseudo Dataset to keep 1030 items...
+2022-06-15 01:10:09,291 INFO PSEUDO-DATASET:
+1030 examples
+PSEUDO-LABELS:
+ham     515
+spam    515
+Name: label, dtype: int64
+2022-06-15 01:10:09,291 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:10:19,008 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:10:25,658 INFO Predicting labels for 55 texts
+2022-06-15 01:10:26,812 INFO Evaluating student dev iter2 on 55 examples
+2022-06-15 01:10:26,824 INFO student dev iter2 performance: 89.00
+2022-06-15 01:10:26,824 INFO student dev iter2 confusion matrix:
+[[22  2]
+ [ 4 27]]
+2022-06-15 01:10:26,824 INFO student dev iter2 report:
+              precision    recall  f1-score   support
+
+           0       0.85      0.92      0.88        24
+           1       0.93      0.87      0.90        31
+
+    accuracy                           0.89        55
+   macro avg       0.89      0.89      0.89        55
+weighted avg       0.89      0.89      0.89        55
+
+2022-06-15 01:10:26,831 INFO Predicting labels for 500 texts
+2022-06-15 01:10:27,992 INFO Evaluating student test iter2 on 500 examples
+2022-06-15 01:10:28,010 INFO student test iter2 performance: 90.77
+2022-06-15 01:10:28,010 INFO student test iter2 confusion matrix:
+[[212  15]
+ [ 31 242]]
+2022-06-15 01:10:28,011 INFO student test iter2 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.93      0.90       227
+           1       0.94      0.89      0.91       273
+
+    accuracy                           0.91       500
+   macro avg       0.91      0.91      0.91       500
+weighted avg       0.91      0.91      0.91       500
+
+2022-06-15 01:10:28,011 INFO Student Dev performance on iter 2: 88.99999999999999
+2022-06-15 01:10:28,011 INFO Student Test performance on iter 2: 90.76676033721395
+2022-06-15 01:10:28,011 INFO 
+
+	 *** Starting loop 3 ***
+2022-06-15 01:10:28,011 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:10:28,011 INFO Downsampling 977 data
+2022-06-15 01:10:28,013 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:10:28,013 INFO Getting rule predictions
+2022-06-15 01:10:28,013 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:10:28,013 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:10:28,014 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:10:28,015 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:10:28,017 INFO Predicting labels for 162 texts
+2022-06-15 01:10:29,329 INFO Predicting labels for 55 texts
+2022-06-15 01:10:29,478 INFO Predicting labels for 977 texts
+2022-06-15 01:10:30,640 INFO Training Rule Attention Network
+2022-06-15 01:10:30,645 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:10:30,647 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:10:30,660 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:10:30,660 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:10:38,131 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:10:38,144 INFO Predicting labels for 977 texts
+2022-06-15 01:10:38,301 INFO There are 7/7 active rules
+2022-06-15 01:10:38,301 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:10:38,315 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:10:38,422 INFO DONE, Getting attention scores...
+2022-06-15 01:10:38,498 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:10:38,499 INFO Predicting labels for 55 texts
+2022-06-15 01:10:39,645 INFO There are 7/7 active rules
+2022-06-15 01:10:39,646 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:10:39,647 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:10:39,676 INFO DONE, Getting attention scores...
+2022-06-15 01:10:39,736 INFO Evaluating teacher dev iter3 on 55 examples
+2022-06-15 01:10:39,741 INFO teacher dev iter3 performance: 89.00
+2022-06-15 01:10:39,742 INFO teacher dev iter3 confusion matrix:
+[[22  2]
+ [ 4 27]]
+2022-06-15 01:10:39,742 INFO teacher dev iter3 report:
+              precision    recall  f1-score   support
+
+           0       0.85      0.92      0.88        24
+           1       0.93      0.87      0.90        31
+
+    accuracy                           0.89        55
+   macro avg       0.89      0.89      0.89        55
+weighted avg       0.89      0.89      0.89        55
+
+2022-06-15 01:10:39,742 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:10:39,746 INFO Predicting labels for 500 texts
+2022-06-15 01:10:40,881 INFO There are 7/7 active rules
+2022-06-15 01:10:40,882 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:10:40,887 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:10:40,921 INFO DONE, Getting attention scores...
+2022-06-15 01:10:40,985 INFO Evaluating teacher test iter3 on 500 examples
+2022-06-15 01:10:40,993 INFO teacher test iter3 performance: 90.77
+2022-06-15 01:10:40,993 INFO teacher test iter3 confusion matrix:
+[[212  15]
+ [ 31 242]]
+2022-06-15 01:10:40,993 INFO teacher test iter3 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.93      0.90       227
+           1       0.94      0.89      0.91       273
+
+    accuracy                           0.91       500
+   macro avg       0.91      0.91      0.91       500
+weighted avg       0.91      0.91      0.91       500
+
+2022-06-15 01:10:40,993 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:10:40,996 INFO Balancing Pseudo Dataset to keep 978 items...
+2022-06-15 01:10:41,002 INFO PSEUDO-DATASET:
+978 examples
+PSEUDO-LABELS:
+ham     489
+spam    489
+Name: label, dtype: int64
+2022-06-15 01:10:41,003 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:10:47,338 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:10:54,084 INFO Predicting labels for 55 texts
+2022-06-15 01:10:55,249 INFO Evaluating student dev iter3 on 55 examples
+2022-06-15 01:10:55,256 INFO student dev iter3 performance: 90.86
+2022-06-15 01:10:55,257 INFO student dev iter3 confusion matrix:
+[[23  1]
+ [ 4 27]]
+2022-06-15 01:10:55,257 INFO student dev iter3 report:
+              precision    recall  f1-score   support
+
+           0       0.85      0.96      0.90        24
+           1       0.96      0.87      0.92        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.91      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:10:55,262 INFO Predicting labels for 500 texts
+2022-06-15 01:10:56,417 INFO Evaluating student test iter3 on 500 examples
+2022-06-15 01:10:56,429 INFO student test iter3 performance: 91.78
+2022-06-15 01:10:56,429 INFO student test iter3 confusion matrix:
+[[218   9]
+ [ 32 241]]
+2022-06-15 01:10:56,429 INFO student test iter3 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.96      0.91       227
+           1       0.96      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:10:56,429 INFO Student Dev performance on iter 3: 90.86075108009307
+2022-06-15 01:10:56,429 INFO Student Test performance on iter 3: 91.78261200700682
+2022-06-15 01:10:56,429 INFO Improved dev performance from 90.71 to 90.86
+2022-06-15 01:10:56,429 INFO Saving student_best to ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best
+2022-06-15 01:10:56,429 INFO Saving model at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best/final_model.h5
+2022-06-15 01:10:56,442 INFO Saving teacher at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best
+2022-06-15 01:10:56,442 INFO Saving rule attention network at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best/rule_attention_network.h5
+2022-06-15 01:10:56,452 INFO 
+
+	 *** Starting loop 4 ***
+2022-06-15 01:10:56,452 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:10:56,452 INFO Downsampling 977 data
+2022-06-15 01:10:56,454 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:10:56,454 INFO Getting rule predictions
+2022-06-15 01:10:56,454 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:10:56,454 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:10:56,455 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:10:56,456 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:10:56,457 INFO Predicting labels for 162 texts
+2022-06-15 01:10:56,797 INFO Predicting labels for 55 texts
+2022-06-15 01:10:57,961 INFO Predicting labels for 977 texts
+2022-06-15 01:10:59,133 INFO Training Rule Attention Network
+2022-06-15 01:10:59,138 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:10:59,140 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:10:59,154 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:10:59,154 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:11:06,609 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:11:06,631 INFO Predicting labels for 977 texts
+2022-06-15 01:11:06,785 INFO There are 7/7 active rules
+2022-06-15 01:11:06,785 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:11:06,800 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:11:06,895 INFO DONE, Getting attention scores...
+2022-06-15 01:11:06,958 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:11:06,959 INFO Predicting labels for 55 texts
+2022-06-15 01:11:07,078 INFO There are 7/7 active rules
+2022-06-15 01:11:07,078 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:11:07,079 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:11:07,106 INFO DONE, Getting attention scores...
+2022-06-15 01:11:07,163 INFO Evaluating teacher dev iter4 on 55 examples
+2022-06-15 01:11:07,168 INFO teacher dev iter4 performance: 90.86
+2022-06-15 01:11:07,168 INFO teacher dev iter4 confusion matrix:
+[[23  1]
+ [ 4 27]]
+2022-06-15 01:11:07,168 INFO teacher dev iter4 report:
+              precision    recall  f1-score   support
+
+           0       0.85      0.96      0.90        24
+           1       0.96      0.87      0.92        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.91      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:11:07,168 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:11:07,172 INFO Predicting labels for 500 texts
+2022-06-15 01:11:07,297 INFO There are 7/7 active rules
+2022-06-15 01:11:07,297 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:11:07,308 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:11:07,342 INFO DONE, Getting attention scores...
+2022-06-15 01:11:07,402 INFO Evaluating teacher test iter4 on 500 examples
+2022-06-15 01:11:07,410 INFO teacher test iter4 performance: 91.78
+2022-06-15 01:11:07,410 INFO teacher test iter4 confusion matrix:
+[[218   9]
+ [ 32 241]]
+2022-06-15 01:11:07,410 INFO teacher test iter4 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.96      0.91       227
+           1       0.96      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:11:07,411 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:11:07,413 INFO Balancing Pseudo Dataset to keep 1018 items...
+2022-06-15 01:11:07,419 INFO PSEUDO-DATASET:
+1018 examples
+PSEUDO-LABELS:
+ham     509
+spam    509
+Name: label, dtype: int64
+2022-06-15 01:11:07,419 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:11:13,350 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:11:20,111 INFO Predicting labels for 55 texts
+2022-06-15 01:11:20,240 INFO Evaluating student dev iter4 on 55 examples
+2022-06-15 01:11:20,246 INFO student dev iter4 performance: 87.26
+2022-06-15 01:11:20,246 INFO student dev iter4 confusion matrix:
+[[23  1]
+ [ 6 25]]
+2022-06-15 01:11:20,247 INFO student dev iter4 report:
+              precision    recall  f1-score   support
+
+           0       0.79      0.96      0.87        24
+           1       0.96      0.81      0.88        31
+
+    accuracy                           0.87        55
+   macro avg       0.88      0.88      0.87        55
+weighted avg       0.89      0.87      0.87        55
+
+2022-06-15 01:11:20,251 INFO Predicting labels for 500 texts
+2022-06-15 01:11:20,376 INFO Evaluating student test iter4 on 500 examples
+2022-06-15 01:11:20,384 INFO student test iter4 performance: 91.59
+2022-06-15 01:11:20,384 INFO student test iter4 confusion matrix:
+[[219   8]
+ [ 34 239]]
+2022-06-15 01:11:20,384 INFO student test iter4 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.96      0.91       227
+           1       0.97      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:11:20,385 INFO Student Dev performance on iter 4: 87.25587553790135
+2022-06-15 01:11:20,385 INFO Student Test performance on iter 4: 91.58653846153845
+2022-06-15 01:11:20,385 INFO 
+
+	 *** Starting loop 5 ***
+2022-06-15 01:11:20,385 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:11:20,385 INFO Downsampling 977 data
+2022-06-15 01:11:20,386 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:11:20,386 INFO Getting rule predictions
+2022-06-15 01:11:20,386 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:11:20,387 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:11:20,387 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:11:20,388 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:11:20,389 INFO Predicting labels for 162 texts
+2022-06-15 01:11:20,673 INFO Predicting labels for 55 texts
+2022-06-15 01:11:20,802 INFO Predicting labels for 977 texts
+2022-06-15 01:11:20,936 INFO Training Rule Attention Network
+2022-06-15 01:11:20,940 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:11:20,942 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:11:20,953 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:11:20,953 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:11:28,378 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:11:28,390 INFO Predicting labels for 977 texts
+2022-06-15 01:11:29,549 INFO There are 7/7 active rules
+2022-06-15 01:11:29,549 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:11:29,568 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:11:29,684 INFO DONE, Getting attention scores...
+2022-06-15 01:11:29,764 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:11:29,765 INFO Predicting labels for 55 texts
+2022-06-15 01:11:30,908 INFO There are 7/7 active rules
+2022-06-15 01:11:30,908 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:11:30,910 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:11:30,940 INFO DONE, Getting attention scores...
+2022-06-15 01:11:31,011 INFO Evaluating teacher dev iter5 on 55 examples
+2022-06-15 01:11:31,016 INFO teacher dev iter5 performance: 87.26
+2022-06-15 01:11:31,017 INFO teacher dev iter5 confusion matrix:
+[[23  1]
+ [ 6 25]]
+2022-06-15 01:11:31,017 INFO teacher dev iter5 report:
+              precision    recall  f1-score   support
+
+           0       0.79      0.96      0.87        24
+           1       0.96      0.81      0.88        31
+
+    accuracy                           0.87        55
+   macro avg       0.88      0.88      0.87        55
+weighted avg       0.89      0.87      0.87        55
+
+2022-06-15 01:11:31,017 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:11:31,022 INFO Predicting labels for 500 texts
+2022-06-15 01:11:32,168 INFO There are 7/7 active rules
+2022-06-15 01:11:32,168 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:11:32,174 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:11:32,207 INFO DONE, Getting attention scores...
+2022-06-15 01:11:32,280 INFO Evaluating teacher test iter5 on 500 examples
+2022-06-15 01:11:32,300 INFO teacher test iter5 performance: 91.59
+2022-06-15 01:11:32,300 INFO teacher test iter5 confusion matrix:
+[[219   8]
+ [ 34 239]]
+2022-06-15 01:11:32,300 INFO teacher test iter5 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.96      0.91       227
+           1       0.97      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:11:32,301 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:11:32,306 INFO Balancing Pseudo Dataset to keep 1052 items...
+2022-06-15 01:11:32,312 INFO PSEUDO-DATASET:
+1052 examples
+PSEUDO-LABELS:
+ham     526
+spam    526
+Name: label, dtype: int64
+2022-06-15 01:11:32,312 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:11:39,256 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:11:45,875 INFO Predicting labels for 55 texts
+2022-06-15 01:11:47,022 INFO Evaluating student dev iter5 on 55 examples
+2022-06-15 01:11:47,030 INFO student dev iter5 performance: 90.90
+2022-06-15 01:11:47,030 INFO student dev iter5 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:11:47,030 INFO student dev iter5 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:11:47,035 INFO Predicting labels for 500 texts
+2022-06-15 01:11:48,182 INFO Evaluating student test iter5 on 500 examples
+2022-06-15 01:11:48,194 INFO student test iter5 performance: 91.79
+2022-06-15 01:11:48,195 INFO student test iter5 confusion matrix:
+[[220   7]
+ [ 34 239]]
+2022-06-15 01:11:48,195 INFO student test iter5 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.97      0.91       227
+           1       0.97      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:11:48,195 INFO Student Dev performance on iter 5: 90.89705395564383
+2022-06-15 01:11:48,195 INFO Student Test performance on iter 5: 91.78814207715942
+2022-06-15 01:11:48,195 INFO Improved dev performance from 90.86 to 90.90
+2022-06-15 01:11:48,195 INFO Saving student_best to ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best
+2022-06-15 01:11:48,195 INFO Saving model at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/student_best/final_model.h5
+2022-06-15 01:11:48,206 INFO Saving teacher at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best
+2022-06-15 01:11:48,207 INFO Saving rule attention network at ../experiments/youtube/youtube_snuba_count/seed17/2022_06_15-01_07_stBERT/teacher_best/rule_attention_network.h5
+2022-06-15 01:11:48,215 INFO 
+
+	 *** Starting loop 6 ***
+2022-06-15 01:11:48,215 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:11:48,215 INFO Downsampling 977 data
+2022-06-15 01:11:48,216 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:11:48,216 INFO Getting rule predictions
+2022-06-15 01:11:48,216 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:11:48,217 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:11:48,217 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:11:48,218 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:11:48,220 INFO Predicting labels for 162 texts
+2022-06-15 01:11:49,546 INFO Predicting labels for 55 texts
+2022-06-15 01:11:50,723 INFO Predicting labels for 977 texts
+2022-06-15 01:11:51,893 INFO Training Rule Attention Network
+2022-06-15 01:11:51,897 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:11:51,898 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:11:51,910 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:11:51,910 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:11:59,378 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:11:59,390 INFO Predicting labels for 977 texts
+2022-06-15 01:12:00,537 INFO There are 7/7 active rules
+2022-06-15 01:12:00,538 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:12:00,555 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:12:00,658 INFO DONE, Getting attention scores...
+2022-06-15 01:12:00,732 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:12:00,733 INFO Predicting labels for 55 texts
+2022-06-15 01:12:00,856 INFO There are 7/7 active rules
+2022-06-15 01:12:00,856 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:12:00,857 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:12:00,885 INFO DONE, Getting attention scores...
+2022-06-15 01:12:00,941 INFO Evaluating teacher dev iter6 on 55 examples
+2022-06-15 01:12:00,946 INFO teacher dev iter6 performance: 90.90
+2022-06-15 01:12:00,946 INFO teacher dev iter6 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:12:00,946 INFO teacher dev iter6 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:12:00,946 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:12:00,951 INFO Predicting labels for 500 texts
+2022-06-15 01:12:01,070 INFO There are 7/7 active rules
+2022-06-15 01:12:01,071 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:12:01,077 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:12:01,108 INFO DONE, Getting attention scores...
+2022-06-15 01:12:01,169 INFO Evaluating teacher test iter6 on 500 examples
+2022-06-15 01:12:01,176 INFO teacher test iter6 performance: 91.79
+2022-06-15 01:12:01,177 INFO teacher test iter6 confusion matrix:
+[[220   7]
+ [ 34 239]]
+2022-06-15 01:12:01,177 INFO teacher test iter6 report:
+              precision    recall  f1-score   support
+
+           0       0.87      0.97      0.91       227
+           1       0.97      0.88      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:12:01,177 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:12:01,180 INFO Balancing Pseudo Dataset to keep 1056 items...
+2022-06-15 01:12:01,186 INFO PSEUDO-DATASET:
+1056 examples
+PSEUDO-LABELS:
+ham     528
+spam    528
+Name: label, dtype: int64
+2022-06-15 01:12:01,186 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:12:06,058 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:12:11,871 INFO Predicting labels for 55 texts
+2022-06-15 01:12:12,028 INFO Evaluating student dev iter6 on 55 examples
+2022-06-15 01:12:12,035 INFO student dev iter6 performance: 90.90
+2022-06-15 01:12:12,035 INFO student dev iter6 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:12:12,035 INFO student dev iter6 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:12:12,040 INFO Predicting labels for 500 texts
+2022-06-15 01:12:12,187 INFO Evaluating student test iter6 on 500 examples
+2022-06-15 01:12:12,199 INFO student test iter6 performance: 91.59
+2022-06-15 01:12:12,199 INFO student test iter6 confusion matrix:
+[[220   7]
+ [ 35 238]]
+2022-06-15 01:12:12,199 INFO student test iter6 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:12:12,199 INFO Student Dev performance on iter 6: 90.89705395564383
+2022-06-15 01:12:12,199 INFO Student Test performance on iter 6: 91.5890994729169
+2022-06-15 01:12:12,199 INFO 
+
+	 *** Starting loop 7 ***
+2022-06-15 01:12:12,200 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:12:12,200 INFO Downsampling 977 data
+2022-06-15 01:12:12,201 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:12:12,201 INFO Getting rule predictions
+2022-06-15 01:12:12,201 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:12:12,202 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:12:12,202 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:12:12,203 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:12:12,205 INFO Predicting labels for 162 texts
+2022-06-15 01:12:12,357 INFO Predicting labels for 55 texts
+2022-06-15 01:12:13,522 INFO Predicting labels for 977 texts
+2022-06-15 01:12:14,684 INFO Training Rule Attention Network
+2022-06-15 01:12:14,686 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:12:14,687 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:12:14,859 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:12:14,859 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:12:23,338 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:12:23,355 INFO Predicting labels for 977 texts
+2022-06-15 01:12:24,521 INFO There are 7/7 active rules
+2022-06-15 01:12:24,522 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:12:24,541 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:12:24,668 INFO DONE, Getting attention scores...
+2022-06-15 01:12:24,780 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:12:24,782 INFO Predicting labels for 55 texts
+2022-06-15 01:12:24,939 INFO There are 7/7 active rules
+2022-06-15 01:12:24,939 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:12:24,941 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:12:24,972 INFO DONE, Getting attention scores...
+2022-06-15 01:12:25,045 INFO Evaluating teacher dev iter7 on 55 examples
+2022-06-15 01:12:25,051 INFO teacher dev iter7 performance: 90.90
+2022-06-15 01:12:25,051 INFO teacher dev iter7 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:12:25,051 INFO teacher dev iter7 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:12:25,051 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:12:25,056 INFO Predicting labels for 500 texts
+2022-06-15 01:12:26,201 INFO There are 7/7 active rules
+2022-06-15 01:12:26,201 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:12:26,208 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:12:26,246 INFO DONE, Getting attention scores...
+2022-06-15 01:12:26,326 INFO Evaluating teacher test iter7 on 500 examples
+2022-06-15 01:12:26,345 INFO teacher test iter7 performance: 91.59
+2022-06-15 01:12:26,345 INFO teacher test iter7 confusion matrix:
+[[220   7]
+ [ 35 238]]
+2022-06-15 01:12:26,346 INFO teacher test iter7 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:12:26,347 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:12:26,350 INFO Balancing Pseudo Dataset to keep 1060 items...
+2022-06-15 01:12:26,356 INFO PSEUDO-DATASET:
+1060 examples
+PSEUDO-LABELS:
+ham     530
+spam    530
+Name: label, dtype: int64
+2022-06-15 01:12:26,356 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:12:31,308 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:12:36,985 INFO Predicting labels for 55 texts
+2022-06-15 01:12:38,148 INFO Evaluating student dev iter7 on 55 examples
+2022-06-15 01:12:38,156 INFO student dev iter7 performance: 90.90
+2022-06-15 01:12:38,156 INFO student dev iter7 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:12:38,156 INFO student dev iter7 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:12:38,163 INFO Predicting labels for 500 texts
+2022-06-15 01:12:39,309 INFO Evaluating student test iter7 on 500 examples
+2022-06-15 01:12:39,321 INFO student test iter7 performance: 91.39
+2022-06-15 01:12:39,321 INFO student test iter7 confusion matrix:
+[[219   8]
+ [ 35 238]]
+2022-06-15 01:12:39,322 INFO student test iter7 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.96      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.91       500
+   macro avg       0.91      0.92      0.91       500
+weighted avg       0.92      0.91      0.91       500
+
+2022-06-15 01:12:39,322 INFO Student Dev performance on iter 7: 90.89705395564383
+2022-06-15 01:12:39,322 INFO Student Test performance on iter 7: 91.38756364189891
+2022-06-15 01:12:39,322 INFO 
+
+	 *** Starting loop 8 ***
+2022-06-15 01:12:39,322 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:12:39,322 INFO Downsampling 977 data
+2022-06-15 01:12:39,323 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:12:39,323 INFO Getting rule predictions
+2022-06-15 01:12:39,323 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:12:39,324 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:12:39,324 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:12:39,325 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:12:39,327 INFO Predicting labels for 162 texts
+2022-06-15 01:12:40,478 INFO Predicting labels for 55 texts
+2022-06-15 01:12:40,633 INFO Predicting labels for 977 texts
+2022-06-15 01:12:40,796 INFO Training Rule Attention Network
+2022-06-15 01:12:40,800 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:12:40,802 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:12:40,816 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:12:40,816 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:12:48,926 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:12:48,936 INFO Predicting labels for 977 texts
+2022-06-15 01:12:50,088 INFO There are 7/7 active rules
+2022-06-15 01:12:50,089 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:12:50,103 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:12:50,209 INFO DONE, Getting attention scores...
+2022-06-15 01:12:50,286 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:12:50,287 INFO Predicting labels for 55 texts
+2022-06-15 01:12:51,432 INFO There are 7/7 active rules
+2022-06-15 01:12:51,432 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:12:51,433 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:12:51,468 INFO DONE, Getting attention scores...
+2022-06-15 01:12:51,529 INFO Evaluating teacher dev iter8 on 55 examples
+2022-06-15 01:12:51,535 INFO teacher dev iter8 performance: 90.90
+2022-06-15 01:12:51,535 INFO teacher dev iter8 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:12:51,535 INFO teacher dev iter8 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:12:51,536 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:12:51,541 INFO Predicting labels for 500 texts
+2022-06-15 01:12:51,684 INFO There are 7/7 active rules
+2022-06-15 01:12:51,685 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:12:51,692 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:12:51,725 INFO DONE, Getting attention scores...
+2022-06-15 01:12:51,798 INFO Evaluating teacher test iter8 on 500 examples
+2022-06-15 01:12:51,807 INFO teacher test iter8 performance: 91.39
+2022-06-15 01:12:51,807 INFO teacher test iter8 confusion matrix:
+[[219   8]
+ [ 35 238]]
+2022-06-15 01:12:51,807 INFO teacher test iter8 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.96      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.91       500
+   macro avg       0.91      0.92      0.91       500
+weighted avg       0.92      0.91      0.91       500
+
+2022-06-15 01:12:51,808 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:12:51,811 INFO Balancing Pseudo Dataset to keep 1058 items...
+2022-06-15 01:12:51,817 INFO PSEUDO-DATASET:
+1058 examples
+PSEUDO-LABELS:
+ham     529
+spam    529
+Name: label, dtype: int64
+2022-06-15 01:12:51,817 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:12:58,669 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:13:04,376 INFO Predicting labels for 55 texts
+2022-06-15 01:13:05,532 INFO Evaluating student dev iter8 on 55 examples
+2022-06-15 01:13:05,538 INFO student dev iter8 performance: 90.90
+2022-06-15 01:13:05,539 INFO student dev iter8 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:13:05,539 INFO student dev iter8 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:13:05,543 INFO Predicting labels for 500 texts
+2022-06-15 01:13:06,695 INFO Evaluating student test iter8 on 500 examples
+2022-06-15 01:13:06,709 INFO student test iter8 performance: 91.79
+2022-06-15 01:13:06,710 INFO student test iter8 confusion matrix:
+[[221   6]
+ [ 35 238]]
+2022-06-15 01:13:06,710 INFO student test iter8 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.92       227
+           1       0.98      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:13:06,710 INFO Student Dev performance on iter 8: 90.89705395564383
+2022-06-15 01:13:06,710 INFO Student Test performance on iter 8: 91.79050982936275
+2022-06-15 01:13:06,710 INFO 
+
+	 *** Starting loop 9 ***
+2022-06-15 01:13:06,710 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:13:06,710 INFO Downsampling 977 data
+2022-06-15 01:13:06,712 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:13:06,713 INFO Getting rule predictions
+2022-06-15 01:13:06,713 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:13:06,713 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:13:06,713 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:13:06,715 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:13:06,716 INFO Predicting labels for 162 texts
+2022-06-15 01:13:06,843 INFO Predicting labels for 55 texts
+2022-06-15 01:13:06,986 INFO Predicting labels for 977 texts
+2022-06-15 01:13:07,123 INFO Training Rule Attention Network
+2022-06-15 01:13:07,127 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:13:07,129 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:13:07,140 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:13:07,140 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:13:15,572 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:13:15,584 INFO Predicting labels for 977 texts
+2022-06-15 01:13:16,763 INFO There are 7/7 active rules
+2022-06-15 01:13:16,763 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:13:16,779 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:13:16,902 INFO DONE, Getting attention scores...
+2022-06-15 01:13:16,985 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:13:16,987 INFO Predicting labels for 55 texts
+2022-06-15 01:13:18,152 INFO There are 7/7 active rules
+2022-06-15 01:13:18,152 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:13:18,153 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:13:18,186 INFO DONE, Getting attention scores...
+2022-06-15 01:13:18,254 INFO Evaluating teacher dev iter9 on 55 examples
+2022-06-15 01:13:18,259 INFO teacher dev iter9 performance: 90.90
+2022-06-15 01:13:18,260 INFO teacher dev iter9 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:13:18,260 INFO teacher dev iter9 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:13:18,260 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:13:18,265 INFO Predicting labels for 500 texts
+2022-06-15 01:13:19,428 INFO There are 7/7 active rules
+2022-06-15 01:13:19,428 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:13:19,435 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:13:19,475 INFO DONE, Getting attention scores...
+2022-06-15 01:13:19,554 INFO Evaluating teacher test iter9 on 500 examples
+2022-06-15 01:13:19,565 INFO teacher test iter9 performance: 91.79
+2022-06-15 01:13:19,566 INFO teacher test iter9 confusion matrix:
+[[221   6]
+ [ 35 238]]
+2022-06-15 01:13:19,566 INFO teacher test iter9 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.92       227
+           1       0.98      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:13:19,566 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:13:19,570 INFO Balancing Pseudo Dataset to keep 1062 items...
+2022-06-15 01:13:19,577 INFO PSEUDO-DATASET:
+1062 examples
+PSEUDO-LABELS:
+ham     531
+spam    531
+Name: label, dtype: int64
+2022-06-15 01:13:19,577 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:13:23,477 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:13:30,259 INFO Predicting labels for 55 texts
+2022-06-15 01:13:31,427 INFO Evaluating student dev iter9 on 55 examples
+2022-06-15 01:13:31,433 INFO student dev iter9 performance: 90.90
+2022-06-15 01:13:31,433 INFO student dev iter9 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:13:31,434 INFO student dev iter9 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:13:31,438 INFO Predicting labels for 500 texts
+2022-06-15 01:13:31,586 INFO Evaluating student test iter9 on 500 examples
+2022-06-15 01:13:31,606 INFO student test iter9 performance: 91.79
+2022-06-15 01:13:31,606 INFO student test iter9 confusion matrix:
+[[221   6]
+ [ 35 238]]
+2022-06-15 01:13:31,607 INFO student test iter9 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.92       227
+           1       0.98      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:13:31,607 INFO Student Dev performance on iter 9: 90.89705395564383
+2022-06-15 01:13:31,607 INFO Student Test performance on iter 9: 91.79050982936275
+2022-06-15 01:13:31,607 INFO 
+
+	 *** Starting loop 10 ***
+2022-06-15 01:13:31,607 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:13:31,607 INFO Downsampling 977 data
+2022-06-15 01:13:31,609 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:13:31,609 INFO Getting rule predictions
+2022-06-15 01:13:31,609 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:13:31,610 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:13:31,610 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:13:31,612 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:13:31,613 INFO Predicting labels for 162 texts
+2022-06-15 01:13:32,766 INFO Predicting labels for 55 texts
+2022-06-15 01:13:33,926 INFO Predicting labels for 977 texts
+2022-06-15 01:13:35,091 INFO Training Rule Attention Network
+2022-06-15 01:13:35,095 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:13:35,096 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:13:35,113 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:13:35,113 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:13:43,756 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:13:43,778 INFO Predicting labels for 977 texts
+2022-06-15 01:13:44,937 INFO There are 7/7 active rules
+2022-06-15 01:13:44,938 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:13:44,955 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:13:45,063 INFO DONE, Getting attention scores...
+2022-06-15 01:13:45,138 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:13:45,139 INFO Predicting labels for 55 texts
+2022-06-15 01:13:45,280 INFO There are 7/7 active rules
+2022-06-15 01:13:45,280 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:13:45,281 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:13:45,312 INFO DONE, Getting attention scores...
+2022-06-15 01:13:45,376 INFO Evaluating teacher dev iter10 on 55 examples
+2022-06-15 01:13:45,382 INFO teacher dev iter10 performance: 90.90
+2022-06-15 01:13:45,382 INFO teacher dev iter10 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:13:45,382 INFO teacher dev iter10 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:13:45,382 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:13:45,387 INFO Predicting labels for 500 texts
+2022-06-15 01:13:46,537 INFO There are 7/7 active rules
+2022-06-15 01:13:46,537 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:13:46,545 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:13:46,578 INFO DONE, Getting attention scores...
+2022-06-15 01:13:46,636 INFO Evaluating teacher test iter10 on 500 examples
+2022-06-15 01:13:46,644 INFO teacher test iter10 performance: 91.79
+2022-06-15 01:13:46,644 INFO teacher test iter10 confusion matrix:
+[[221   6]
+ [ 35 238]]
+2022-06-15 01:13:46,644 INFO teacher test iter10 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.92       227
+           1       0.98      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:13:46,645 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:13:46,648 INFO Balancing Pseudo Dataset to keep 1062 items...
+2022-06-15 01:13:46,653 INFO PSEUDO-DATASET:
+1062 examples
+PSEUDO-LABELS:
+ham     531
+spam    531
+Name: label, dtype: int64
+2022-06-15 01:13:46,653 INFO training student on pseudo-labeled instances provided by the teacher
+2022-06-15 01:13:52,647 INFO fine-tuning the student on clean labeled data
+2022-06-15 01:13:58,317 INFO Predicting labels for 55 texts
+2022-06-15 01:13:59,483 INFO Evaluating student dev iter10 on 55 examples
+2022-06-15 01:13:59,489 INFO student dev iter10 performance: 90.90
+2022-06-15 01:13:59,489 INFO student dev iter10 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:13:59,489 INFO student dev iter10 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:13:59,494 INFO Predicting labels for 500 texts
+2022-06-15 01:14:00,645 INFO Evaluating student test iter10 on 500 examples
+2022-06-15 01:14:00,663 INFO student test iter10 performance: 91.59
+2022-06-15 01:14:00,663 INFO student test iter10 confusion matrix:
+[[220   7]
+ [ 35 238]]
+2022-06-15 01:14:00,663 INFO student test iter10 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:14:00,663 INFO Student Dev performance on iter 10: 90.89705395564383
+2022-06-15 01:14:00,663 INFO Student Test performance on iter 10: 91.5890994729169
+2022-06-15 01:14:00,664 INFO 
+
+	 *** Starting loop 11 ***
+2022-06-15 01:14:00,664 INFO [WARNING] sample size = 16384 > 977
+2022-06-15 01:14:00,664 INFO Downsampling 977 data
+2022-06-15 01:14:00,665 INFO Adding Student as extra rule in Teacher
+2022-06-15 01:14:00,665 INFO Getting rule predictions
+2022-06-15 01:14:00,666 INFO Applying Teacher with 7 LF(s) on 162 data
+2022-06-15 01:14:00,666 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:14:00,666 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:14:00,667 INFO Getting student predictions on train (and dev) dataset
+2022-06-15 01:14:00,669 INFO Predicting labels for 162 texts
+2022-06-15 01:14:01,811 INFO Predicting labels for 55 texts
+2022-06-15 01:14:01,958 INFO Predicting labels for 977 texts
+2022-06-15 01:14:02,087 INFO Training Rule Attention Network
+2022-06-15 01:14:02,089 INFO X Train Shape (162, 99) (162, 8, 2) (162,)
+2022-06-15 01:14:02,090 INFO X Dev Shape (55, 99) (55, 8, 2) (55,)
+2022-06-15 01:14:02,100 INFO X Unsup Shape (977, 99) (977, 8, 2)
+2022-06-15 01:14:02,100 INFO 
+
+		*** Training RAN ***
+2022-06-15 01:14:08,961 INFO Applying Teacher with 7 LF(s) on 977 data
+2022-06-15 01:14:08,983 INFO Predicting labels for 977 texts
+2022-06-15 01:14:09,150 INFO There are 7/7 active rules
+2022-06-15 01:14:09,151 INFO Coverage: 55.9% (546/977)
+2022-06-15 01:14:09,169 INFO RAN - Predicting labels for 977 texts
+2022-06-15 01:14:09,292 INFO DONE, Getting attention scores...
+2022-06-15 01:14:09,379 INFO Applying Teacher with 7 LF(s) on 55 data
+2022-06-15 01:14:09,380 INFO Predicting labels for 55 texts
+2022-06-15 01:14:10,527 INFO There are 7/7 active rules
+2022-06-15 01:14:10,527 INFO Coverage: 52.7% (29/55)
+2022-06-15 01:14:10,528 INFO RAN - Predicting labels for 55 texts
+2022-06-15 01:14:10,554 INFO DONE, Getting attention scores...
+2022-06-15 01:14:10,611 INFO Evaluating teacher dev iter11 on 55 examples
+2022-06-15 01:14:10,616 INFO teacher dev iter11 performance: 90.90
+2022-06-15 01:14:10,616 INFO teacher dev iter11 confusion matrix:
+[[24  0]
+ [ 5 26]]
+2022-06-15 01:14:10,616 INFO teacher dev iter11 report:
+              precision    recall  f1-score   support
+
+           0       0.83      1.00      0.91        24
+           1       1.00      0.84      0.91        31
+
+    accuracy                           0.91        55
+   macro avg       0.91      0.92      0.91        55
+weighted avg       0.92      0.91      0.91        55
+
+2022-06-15 01:14:10,616 INFO Applying Teacher with 7 LF(s) on 500 data
+2022-06-15 01:14:10,621 INFO Predicting labels for 500 texts
+2022-06-15 01:14:10,740 INFO There are 7/7 active rules
+2022-06-15 01:14:10,740 INFO Coverage: 58.0% (290/500)
+2022-06-15 01:14:10,745 INFO RAN - Predicting labels for 500 texts
+2022-06-15 01:14:10,775 INFO DONE, Getting attention scores...
+2022-06-15 01:14:10,834 INFO Evaluating teacher test iter11 on 500 examples
+2022-06-15 01:14:10,842 INFO teacher test iter11 performance: 91.59
+2022-06-15 01:14:10,842 INFO teacher test iter11 confusion matrix:
+[[220   7]
+ [ 35 238]]
+2022-06-15 01:14:10,842 INFO teacher test iter11 report:
+              precision    recall  f1-score   support
+
+           0       0.86      0.97      0.91       227
+           1       0.97      0.87      0.92       273
+
+    accuracy                           0.92       500
+   macro avg       0.92      0.92      0.92       500
+weighted avg       0.92      0.92      0.92       500
+
+2022-06-15 01:14:10,843 INFO Creating Pseudo Dataset with 977 items...
+2022-06-15 01:14:10,846 INFO Balancing Pseudo Dataset to keep 1062 items...
+2022-06-15 01:14:10,850 INFO PSEUDO-DATASET:
+1062 examples
+PSEUDO-LABELS:
+ham     531
+spam    531
+Name: label, dtype: int64
+2022-06-15 01:14:10,851 INFO training student on pseudo-labeled instances provided by the teacher

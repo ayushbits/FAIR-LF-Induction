@@ -1,4 +1,4 @@
- # python generate_filtered_labels.py sms dt 0.1 count  sms_filtered_10 15
+ # python generate_filtered_labels.py sms dt 0.1 count  sms_filtered_10 20
 
 import pandas as pd
 import numpy as np
