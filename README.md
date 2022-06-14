@@ -1,3 +1,7 @@
+# Train SPEAR Model
+bash imdb_run.sh
+
+Generate LFs inside reef/
 ## Generate SNUBA Labels
 `python generate_snuba_labels.py sst5 normal dt 1 26 sst5_snuba_count count`
 
