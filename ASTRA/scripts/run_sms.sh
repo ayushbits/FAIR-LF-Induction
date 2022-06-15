@@ -2,15 +2,15 @@
 
 # SMS
 
-for seed in 17 22 27 32 37; do
-  logdir="sms_snuba_count/seed${seed}"
-  python ../astra/main.py --dataset sms --logdir ${logdir} --seed $seed --learning_rate 0.0001 --datapath ../../reef/LFs/sms/sms_snuba_count
-done
+# for seed in 17 22 27 32 37; do
+#   logdir="sms_snuba_count/seed${seed}"
+#   python ../astra/main.py --dataset sms --logdir ${logdir} --seed $seed --learning_rate 0.0001 --datapath ../../reef/LFs/sms/sms_snuba_count
+# done
 
-for seed in 17 22 27 32 37; do
-  logdir="sms_snuba_filtered/seed${seed}"
-  python ../astra/main.py --dataset sms --logdir ${logdir} --seed $seed --learning_rate 0.0001 --datapath ../../reef/LFs/sms/sms_snuba_filtered
-done
+# for seed in 17 22 27 32 37; do
+#   logdir="sms_snuba_filtered/seed${seed}"
+#   python ../astra/main.py --dataset sms --logdir ${logdir} --seed $seed --learning_rate 0.0001 --datapath ../../reef/LFs/sms/sms_snuba_filtered
+# done
 
 for seed in 17 22 27 32 37; do
   logdir="grasp_IG_18/seed${seed}"

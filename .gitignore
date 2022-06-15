@@ -4,3 +4,4 @@ reef/data/
 reef/LFs/
 __pycache__/
 reef/__pycache__/
+ASTRA/experiments/*

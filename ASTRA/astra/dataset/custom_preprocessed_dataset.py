@@ -68,7 +68,7 @@ class PreprocessedDataset:
         X_feats = np.array(objs[0])
         L = np.array(objs[1])
         Y = np.array(objs[3])
-        r = np.array(objs[5])
+        r = np.zeros_like(L)
         return X_feats, Y, L, r
 
 
