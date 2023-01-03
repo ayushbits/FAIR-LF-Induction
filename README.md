@@ -9,10 +9,10 @@ Generate LFs inside reef/
 `python classifier_weights.py --n-classes 2 --feats count --max-final-lfs 15 --num-rules 50 --data-dir classifier-filtered --filter 1 --dataset imdb`
 
 ## Train Spear
-bash run_imdb.sh
+bash imdb_run.sh
 
 ## Train ASTRA
-
+bash run_imdb.sh
 
 
 - Greedy Fitlering
@@ -20,3 +20,9 @@ bash run_imdb.sh
 from greedy_filtering import greedy`
 
 Look at classifier_weights.py
+
+
+We are following three main steps:
+1. Generate Candidate set of LFS. (Done inside Generate Snuba LFS)
+2. Filter them using GraphCut and Snuba filtering methods.(Using Generate SNUBA GraphCut filtered LFS)
+3. Train Spear and ASTRA and others using these filtered rules.
