@@ -15,8 +15,12 @@ from spear.labeling import LFSet
 from spear.labeling import PreLabels
 import numpy as np
 import re
-from greedy_filtering import greedy
+from greedy_filtering_GraphCut import greedy_lf_generation
+from greedy_filtering_updated_conflicts import greedy
 import argparse
+from submodlib import FacilityLocationFunction
+from submodlib import GraphCutFunction
+from submodlib import SetCoverFunction
 
 
 class LemmaTokenizer(object):
@@ -146,14 +150,22 @@ class classifierWeights():
 
 
 class ClassLabels(enum.Enum):
-    zero = 0
-    one = 1
-    two = 2
-    three = 3
-    four = 4
+    # DESCRIPTION     = 0
+    # ENTITY          = 1
+    # HUMAN           = 2
+    # ABBREVIATION    = 3
+    # LOCATION        = 4
+    # NUMERIC         = 5
 
-    # SPAM = 0
-    # HAM = 1
+    # zero = 0
+    # one = 1
+    # two = 2
+    # three = 3
+    # four = 4
+    #five = 5
+
+    SPAM = 0
+    HAM = 1
 
 if __name__ == '__main__':
     
@@ -209,7 +221,7 @@ if __name__ == '__main__':
 
     Y_L = np.zeros((train_feats.shape[0]))
     # print(Y_L.shape)
-    imdb_noisy_labels = PreLabels(name="imdb", data=train_text, data_feats = train_feats, 
+    imdb_noisy_labels = PreLabels(name="sst5", data=train_text, data_feats = train_feats, 
                                 gold_labels=Y_L, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     train_L, train_S = imdb_noisy_labels.get_labels()
@@ -223,7 +235,7 @@ if __name__ == '__main__':
     print('val_feats ', val_feats.shape)
     # print('val_ground ', (val_ground))
     # print(train_ground)
-    imdb_noisy_labels = PreLabels(name="imdb", data=val_text, data_feats = val_feats, 
+    imdb_noisy_labels = PreLabels(name="sst5", data=val_text, data_feats = val_feats, 
                                 gold_labels=val_ground, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     val_L, val_S = imdb_noisy_labels.get_labels()
@@ -236,7 +248,7 @@ if __name__ == '__main__':
     
     print(val_L.shape , 'val_L.shape')
 
-    imdb_noisy_labels = PreLabels(name="imdb", data=test_text, data_feats = test_feats, 
+    imdb_noisy_labels = PreLabels(name="sst5", data=test_text, data_feats = test_feats, 
                                 gold_labels=test_ground, rules=rules, labels_enum=ClassLabels, num_classes=num_classes)
 
     test_L, test_S = imdb_noisy_labels.get_labels()
@@ -274,7 +286,7 @@ if __name__ == '__main__':
 
     if filter_check:
         val_ground[val_ground==0]=-1
-        final_set = greedy(train_L, val_L, val_ground, max_lfs = max_lfs)
+        final_set = greedy_lf_generation(train_L, val_L, val_ground, max_lfs = max_lfs, w=0.5, gamma=0.2)
         print('final set is', final_set)
         lx = list(final_set.values())
         print('lx is ', lx)
